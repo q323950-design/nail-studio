@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nail Studio</title>
-<meta name="claude:search" content="Премиальный сайт студии маникюра Nail Studio: крупный макро-кадр ногтя на первом экране, услуги списком с ценами, лукбук покрытий, отзывы и контакты с онлайн-записью. Журнальная типографика, пудрово-бежевая палитра и шоколадные акценты. Похоже на сайт дорогого бьюти-салона или fashion-журнала.">
+<meta name="claude:search" content="Премиальный сайт студии маникюра Nail Studio: крупное фото маникюра на первом экране, услуги списком с ценами, лукбук покрытий, отзывы и контакты с онлайн-записью. Журнальная типографика, пудрово-бежевая палитра и шоколадные акценты. Похоже на сайт дорогого бьюти-салона или fashion-журнала.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .hero .lead{max-width:30em;font-size:17px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5.4;background:var(--blush)}
-.arch svg{width:100%;height:100%}
+.arch img,.lb img{display:block;width:100%;height:100%;object-fit:cover}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
 .strip div{padding:24px 0;font-size:14px;color:var(--soft)}
 .strip div+div{padding-left:28px;border-left:1px solid var(--line)}
@@ -91,9 +91,9 @@ header .btn{min-height:44px;padding:0 22px;font-size:14px}
 .lb figure{margin:0;display:flex;flex-direction:column}
 .lb .fr{overflow:hidden;background:var(--blush);aspect-ratio:3/4}
 .lb .big{grid-column:span 2;grid-row:span 2}
-.lb .big .fr{aspect-ratio:auto;flex:1}
-.lb svg{width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.lb figure:hover svg{transform:scale(1.05)}
+.lb .big .fr{aspect-ratio:auto;flex:1;position:relative}.lb .big img{position:absolute;inset:0}
+.lb img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(var(--z,1));transform-origin:var(--o,50% 50%)}
+.lb figure:hover img{transform:scale(calc(var(--z,1)*1.05))}
 .lb figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:14px;min-height:50px}
 .lb figcaption span{color:var(--soft)}
 .lb .arc .fr{border-radius:999px 999px 0 0}
@@ -179,7 +179,7 @@ select option{color:#2b211f}
         <a class="btn o" href="#services">Услуги и цены</a>
       </div>
     </div>
-    <div class="arch"><svg viewBox="0 0 400 540" id="hero" role="img" aria-label="Макро-кадр ногтя с розовым хромом"></svg></div>
+    <div class="arch"><img src="img/manicure.jpg" alt="Нежно-розовый маникюр на белом атласе" style="object-position:50% 38%"></div>
   </div>
   <div class="w">
     <div class="strip">
@@ -290,41 +290,7 @@ select option{color:#2b211f}
 <script>
 {
 const $=s=>document.querySelector(s);
-const F={
-  chrome:{bg:["#efd9d3","#d8b5ad"],nail:[["0","#f3c4cc"],[".35","#fff6f7"],[".55","#e7a9b6"],["1","#b9738a"]]},
-  nude:{bg:["#ece0d6","#d6c1b2"],nail:[["0","#efcbbb"],["1","#d9a693"]]},
-  milk:{bg:["#efe7e1","#d9cbc2"],nail:[["0","#fffaf7"],[".5","#f3e3e0"],["1","#e2cfcc"]]},
-  berry:{bg:["#e6cfcd","#c9a5a3"],nail:[["0","#b4486a"],["1","#6e1f38"]]},
-  cat:{bg:["#ddd0cc","#b9a4a0"],nail:[["0","#4a2232"],["1","#22101a"]],band:1},
-  french:{bg:["#ede1d9","#d4bfb3"],nail:[["0","#f1d0c6"],["1","#e0b2a5"]],tip:1},
-  mocha:{bg:["#e4d6cc","#c4ada0"],nail:[["0","#a77b68"],["1","#6d4a3c"]]},
-  lilac:{bg:["#e6dbe2","#c7b4c0"],nail:[["0","#dcc6e0"],["1","#a98bb0"]]},
-  ombre:{bg:["#f0dedb","#d9bab6"],nail:[["0","#ffffff"],["1","#e59aac"]]}
-};
-let u=0;
-const macro=(k,W=400,H=540)=>{const f=F[k],id="m"+(u++),cx=W/2,fw=W*.5,top=H*.16,nw=fw*.78;
-  const nl=cx-nw/2,nr=cx+nw/2,nt=top-H*.07,nb=top+H*.5;
-  const nail=`M${cx} ${nt}C${nr+6} ${nt} ${nr} ${nt+H*.14} ${nr} ${nt+H*.24}V${nb-28}Q${nr} ${nb} ${cx} ${nb+6}Q${nl} ${nb} ${nl} ${nb-28}V${nt+H*.24}C${nl} ${nt+H*.14} ${nl-6} ${nt} ${cx} ${nt}Z`;
-  return `<defs>
-<linearGradient id="b${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${f.bg[0]}"/><stop offset="1" stop-color="${f.bg[1]}"/></linearGradient>
-<linearGradient id="s${id}" x1="0" x2="1"><stop offset="0" stop-color="#f3d2c2"/><stop offset=".55" stop-color="#e5b6a1"/><stop offset="1" stop-color="#c58f7b"/></linearGradient>
-<linearGradient id="n${id}" x1="0" y1="0" x2="1" y2="1">${f.nail.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>
-<linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="c${id}" x1="0" x2="1"><stop offset="0" stop-color="#ffd8e6" stop-opacity="0"/><stop offset=".5" stop-color="#ffd8e6" stop-opacity=".9"/><stop offset="1" stop-color="#ffd8e6" stop-opacity="0"/></linearGradient>
-<radialGradient id="l${id}" cx=".25" cy=".1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<clipPath id="k${id}"><path d="${nail}"/></clipPath></defs>
-<rect width="${W}" height="${H}" fill="url(#b${id})"/><rect width="${W}" height="${H}" fill="url(#l${id})"/>
-<path d="M${cx-fw/2+30} ${top+40}Q${cx-fw/2+30} ${top-H*.08} ${cx+30} ${top-H*.08}Q${cx+fw/2+30} ${top-H*.08} ${cx+fw/2+30} ${top+40}V${H}H${cx-fw/2+30}Z" fill="#3a2622" opacity=".12"/>
-<path d="M${cx-fw/2} ${top+30}Q${cx-fw/2} ${top-H*.1} ${cx} ${top-H*.1}Q${cx+fw/2} ${top-H*.1} ${cx+fw/2} ${top+30}V${H}H${cx-fw/2}Z" fill="url(#s${id})"/>
-<path d="M${nl-8} ${nb-40}Q${nl-6} ${nb+16} ${cx} ${nb+18}Q${nr+6} ${nb+16} ${nr+8} ${nb-40}" fill="none" stroke="#b27d6a" stroke-opacity=".35" stroke-width="3"/>
-<path d="${nail}" fill="#8d5a4b" opacity=".25" transform="translate(5 6)"/>
-<g clip-path="url(#k${id})"><rect width="${W}" height="${H}" fill="url(#n${id})"/>
-${f.tip?`<path d="M0 0H${W}V${nt+H*.13}Q${cx} ${nt+H*.06} 0 ${nt+H*.13}Z" fill="#fffdfb"/>`:""}
-${f.band?`<rect x="${cx-34}" y="0" width="68" height="${H}" fill="url(#c${id})" transform="rotate(-8 ${cx} ${H/2})"/>`:""}
-<rect x="${nl+nw*.16}" y="${nt+20}" width="${nw*.16}" height="${H*.4}" rx="${nw*.08}" fill="url(#g${id})"/>
-<rect x="${nr-nw*.2}" y="${nt}" width="${nw*.2}" height="${H}" fill="#000" opacity=".1"/></g>
-<path d="${nail}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>`};
-$("#hero").innerHTML=macro("chrome");
+
 
 const svc=[["Маникюр + покрытие","Комбинированный маникюр, выравнивание, однотонное покрытие гель-лаком","1 ч 40 мин","2 400 ₽"],
 ["Маникюр без покрытия","Обработка кутикулы и формы, уход маслом","1 ч","1 300 ₽"],
@@ -335,8 +301,8 @@ $("#list").innerHTML=svc.map(([n,d,t,p])=>`<div class="item"><h3>${n}</h3><p>${d
 const add=[["Френч или лунки","600 ₽"],["Втирка, хром, жемчуг","450 ₽"],["Роспись за ноготь","от 150 ₽"],["Снятие чужой работы","400 ₽"]];
 $("#add").innerHTML=add.map(([n,p])=>`<div>${n}<b>${p}</b></div>`).join("");
 
-const lb=[["chrome","Розовый хром","Хром","big"],["french","Тонкий френч","Классика","arc"],["berry","Вишня","Глянец",""],["milk","Молочный жемчуг","Втирка",""],["cat","Кошачий глаз","Магнит","arc"],["mocha","Мокко","Глянец",""],["ombre","Омбре","Градиент",""],["nude","Нюд","Однотон","arc"],["lilac","Лаванда","Пастель",""]];
-$("#lb").innerHTML=lb.map(([k,n,t,c])=>`<figure class="${c}"><div class="fr"><svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${n}">${macro(k)}</svg></div><figcaption>${n}<span>${t}</span></figcaption></figure>`).join("");
+const lb=[["50% 40%",1,"Молочно-розовый","Гель-лак","big"],["42% 22%",1.9,"Короткий квадрат","Форма","arc"],["30% 56%",2.2,"Деталь","Кутикула",""],["55% 30%",1.5,"Ровный блик","Выравнивание",""],["40% 50%",1.6,"Нежный оттенок","Однотон","arc"],["60% 45%",1.3,"Атлас и пудра","Съёмка",""],["35% 60%",2.6,"Чистая линия","Боковые валики",""],["48% 35%",2.3,"Глянец","Топ","arc"],["45% 55%",1.2,"Готовая работа","Комплекс",""]];
+$("#lb").innerHTML=lb.map(([o,z,n,t,c])=>`<figure class="${c}"><div class="fr"><img src="img/manicure.jpg" alt="${n}, маникюр Nail Studio" style="object-position:${o};--z:${z};--o:${o}"></div><figcaption>${n}<span>${t}</span></figcaption></figure>`).join("");
 
 const q=[["Впервые за долгое время покрытие продержалось больше трёх недель. В студии спокойно, никто не торопит.","Анна","маникюр + покрытие"],
 ["Тонкий френч именно такой, как я хотела: без толстого слоя, естественно и очень аккуратно у кутикулы.","Марина","френч"],
